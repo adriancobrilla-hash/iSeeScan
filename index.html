@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>iSeeScan</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+
+    margin:0;
+
+    background:
+    linear-gradient(
+    rgba(0,80,255,.5),
+    rgba(0,20,80,.9)
+    ),
+    url("https://images.unsplash.com/photo-1518770660439-4636190af475");
+
+    background-size:cover;
+    background-attachment:fixed;
+
+    color:white;
+
+}
+
+
+header{
+
+    text-align:center;
+    padding:50px;
+
+}
+
+
+h1{
+
+    font-size:60px;
+    color:#00eaff;
+
+    text-shadow:
+    0 0 20px cyan;
+
+}
+
+
+
+.categories{
+
+    width:90%;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:25px;
+
+}
+
+
+
+.card{
+
+    background:
+    rgba(255,255,255,.15);
+
+    backdrop-filter:blur(10px);
+
+    padding:50px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+    background:
+    rgba(0,200,255,.3);
+
+}
+
+
+
+.card h2{
+
+    font-size:28px;
+
+}
+
+
+
+#content{
+
+    width:90%;
+
+    margin:40px auto;
+
+}
+
+
+
+.problem{
+
+    background:#111827;
+
+    padding:20px;
+
+    margin:15px 0;
+
+    border-radius:15px;
+
+}
+
+
+
+button{
+
+    background:#00eaff;
+
+    border:0;
+
+    padding:10px 20px;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<header>
+
+<h1>iSeeScan</h1>
+
+<p>
+School Computer Laboratory Troubleshooting System
+</p>
+
+</header>
+
+
+
+<div class="categories">
+
+
+<div class="card" onclick="showProblems('software')">
+
+<h2>Software Problems</h2>
+
+<p>Issues with the operating system, programs, or settings</p>
+
+</div>
+
+
+
+<div class="card" onclick="showProblems('hardware')">
+
+<h2>Hardware Problems</h2>
+
+<p>Physical part that are outdated, damaged or failing</p>
+
+</div>
+
+
+
+
+<div class="card" onclick="showProblems('user')">
+
+<h2>User Related Problems</h2>
+
+<p>Problems caused by how students/teachers use the PC</p>
+
+</div>
+
+
+
+
+<div class="card" onclick="showProblems('network')">
+
+<h2>Network & Maintenance</h2>
+
+<p>Issues from lack of upkeep or connectivity</p>
+
+</div>
+
+
+</div>
+
+
+
+<div id="content"></div>
+
+
+
+<script>
+
+
+let database={
+
+
+software:[
+
+["Computer is slow","Remove unnecessary files and disable startup apps"],
+
+["Application not opening","Restart computer or reinstall the software"],
+
+["Operating system error","Run system repair tools"],
+
+["Missing files","Restore files or reinstall program"]
+
+],
+
+
+
+hardware:[
+
+["Computer does not turn on","Check power cable and power supply"],
+
+["Keyboard not working","Reconnect or replace keyboard"],
+
+["Monitor has no display","Check HDMI/VGA cable"],
+
+["Mouse not detected","Reconnect USB port"]
+
+],
+
+
+
+user:[
+
+["Forgot password","Use account recovery"],
+
+["Cannot install software","Check user permission"],
+
+["Wrong settings changed","Restore default settings"],
+
+["Cannot login","Check username and password"]
+
+],
+
+
+
+network:[
+
+["No internet connection","Restart router and check cables"],
+
+["Slow network","Check bandwidth usage"],
+
+["IP address conflict","Renew IP address"],
+
+["Disconnected LAN cable","Reconnect network cable"]
+
+]
+
+
+};
+
+
+
+// create extra problems automatically
+
+
+for(let category in database){
+
+for(let i=5;i<=50;i++){
+
+database[category].push(
+
+[
+"Problem #"+i,
+"Recommended troubleshooting solution for problem #"+i
+]
+
+);
+
+}
+
+}
+
+
+
+
+function showProblems(category){
+
+
+let output="";
+
+
+output+=
+"<h2>"+category.toUpperCase()+" PROBLEMS</h2>";
+
+
+
+database[category].forEach((item,index)=>{
+
+
+output+=`
+
+<div class="problem">
+
+<h3>${index+1}. ${item[0]}</h3>
+
+<p>
+<b>Solution:</b>
+${item[1]}
+</p>
+
+
+</div>
+
+`;
+
+});
+
+
+
+document.getElementById("content").innerHTML=output;
+
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
